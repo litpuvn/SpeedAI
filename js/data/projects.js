@@ -63,50 +63,20 @@ window.PROJECTS = [
     },
     {
         id: 'proj-3',
-        title: 'Smart Manufacturing Digital Twin Platform',
-        video: 'https://www.youtube.com/watch?v=BsMxgpiOGV4',
-        image: 'assets/images/projects/proj-3.jpg',
-        shortDesc: 'Real-time digital twin for predictive maintenance and optimization',
+        title: 'Gemini for class discussion',
+        video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=e8e73f64-79e5-486a-9ae6-b512001dceb2',
         fullContent: `
             <h3>Project Overview</h3>
-            <p>Creation of a scalable digital twin platform for discrete manufacturing, enabling real-time monitoring, predictive maintenance, and production optimization through physics-informed machine learning.</p>
-            <h3>Technical Approach</h3>
-            <ul>
-                <li>Physics-informed neural networks for equipment modeling</li>
-                <li>Edge computing architecture for low-latency inference</li>
-                <li>OPC-UA and MQTT integration with existing PLC/SCADA</li>
-                <li>AR/VR interface for operator visualization</li>
-            </ul>
-            <h3>Team</h3>
-            <p>Dr. Xiaoyu Liu (PI), Dr. Dan Popa (Co-PI), 2 PhD students, 4 undergraduate researchers</p>
-            <h3>Partners</h3>
-            <p>GE Appliances, Raytheon, Kentucky Manufacturing Extension Partnership</p>
-            <h3>Status</h3>
-            <p>Pilot deployment at GE Appliances Louisville facility. 23% reduction in unplanned downtime achieved.</p>
+            <p>Use of Gemini for class discussion.</p>
         `
     },
     {
         id: 'proj-4',
-        title: 'Quantum-Resistant Cryptography for IoT',
-        video: 'https://www.youtube.com/watch?v=j_8PLI_wCVU',
-        image: 'assets/images/projects/proj-4.jpg',
-        shortDesc: 'Lightweight post-quantum cryptographic primitives for constrained devices',
+        title: 'Gemini for data analytics and modeling',
+        video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=181452b9-d873-434b-b601-b512001d8481',
         fullContent: `
             <h3>Project Overview</h3>
-            <p>Research and implementation of NIST-standardized post-quantum cryptographic algorithms optimized for resource-constrained IoT devices, ensuring long-term security for critical infrastructure.</p>
-            <h3>Technical Approach</h3>
-            <ul>
-                <li>Optimized implementations of CRYSTALS-Kyber and CRYSTALS-Dilithium</li>
-                <li>Hardware acceleration on RISC-V and ARM Cortex-M platforms</li>
-                <li>Side-channel resistant implementations</li>
-                <li>Formal verification using EasyCrypt</li>
-            </ul>
-            <h3>Team</h3>
-            <p>Dr. Mahmoud El-Gayyar (PI), 2 PhD students, NIST PQC migration project collaboration</p>
-            <h3>Status</h3>
-            <p>Reference implementation submitted to NIST. Open-source library released under Apache 2.0.</p>
-            <h3>Impact</h3>
-            <p>Adopted by 3 major IoT platform vendors. Contributing to IETF standards for PQC in constrained environments.</p>
+            <p>Use of Gemini for data analytics and modeling.</p>
         `
     },
     {
