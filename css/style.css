@@ -735,6 +735,60 @@ a.member-name:hover::after {
     display: block;
 }
 
+/* Direct media files play in a <video> instead of an iframe */
+.modal-video-frame video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    background: var(--uol-black);
+    object-fit: contain;
+}
+
+/* "Watch on <host> ↗" fallback link under the player */
+.modal-video-source-bar {
+    display: flex;
+    justify-content: flex-end;
+    padding: 14px 32px 18px;
+    background: var(--uol-black);
+}
+
+.modal-video-source {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.72);
+    text-decoration: none;
+    transition: color 0.15s ease;
+}
+
+.modal-video-source:hover,
+.modal-video-source:focus-visible {
+    color: var(--uol-white);
+    text-decoration: underline;
+}
+
+/* Same link when shown under the image hero (unsupported / empty video link) */
+.modal-video-source-bar--light {
+    justify-content: flex-start;
+    padding: 14px 32px;
+    background: var(--uol-gray-100);
+    border-bottom: 1px solid var(--uol-gray-200);
+}
+
+.modal-video-source-bar--light .modal-video-source {
+    color: var(--uol-red);
+}
+
+.modal-video-source-bar--light .modal-video-source:hover,
+.modal-video-source-bar--light .modal-video-source:focus-visible {
+    color: var(--uol-dark-red);
+}
+
 /* Modal body */
 .modal-body {
     padding: 32px;
@@ -974,6 +1028,11 @@ footer {
 
     .modal-video-header .modal-hero-title {
         font-size: 20px;
+    }
+
+    .modal-video-source-bar,
+    .modal-video-source-bar--light {
+        padding: 12px 20px 16px;
     }
 
     .modal-body {

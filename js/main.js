@@ -238,11 +238,72 @@
     }
 
     // Modal
-    function youtubeId(url) {
-        if (!url) return '';
-        const id = url.trim().match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
-        if (id) return id[1];
-        return /^[A-Za-z0-9_-]{11}$/.test(url.trim()) ? url.trim() : '';
+    /**
+     * Resolve a video link into something playable inside the modal.
+     * Returns { type: 'iframe' | 'media', src } or null when unsupported.
+     *
+     *   - YouTube:   watch?v=, youtu.be, /embed/, /shorts/  -> youtube.com/embed/<id>
+     *   - Panopto:   .../Viewer.aspx?id=<id>                -> .../Embed.aspx?id=<id>
+     *   - Vimeo:     vimeo.com/<id>                         -> player.vimeo.com/video/<id>
+     *   - Direct file: .mp4 / .webm / .ogg / .mov / .m4v    -> <video> element
+     *   - Anything else: null (caller falls back to the image hero)
+     */
+    function videoEmbed(url) {
+        if (!url) return null;
+        const raw = url.trim();
+        if (!/^https?:\/\//i.test(raw)) return null;
+
+        // YouTube (checked first: short links don't reveal their host)
+        const yt = raw.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);
+        if (yt) return { type: 'iframe', src: `https://www.youtube.com/embed/${yt[1]}` };
+
+        let u;
+        try {
+            u = new URL(raw);
+        } catch (e) {
+            return null;
+        }
+
+        const host = u.hostname.toLowerCase().replace(/^www\./, '');
+
+        // Panopto (e.g. louisville.hosted.panopto.com)
+        if (host.endsWith('.hosted.panopto.com') || host === 'hosted.panopto.com' || host.endsWith('.panopto.com')) {
+            const id = u.searchParams.get('id');
+            if (id) {
+                return {
+                    type: 'iframe',
+                    src: `${u.origin}/Panopto/Pages/Embed.aspx?id=${encodeURIComponent(id)}`
+                };
+            }
+        }
+
+        // Vimeo
+        if (host === 'vimeo.com' || host.endsWith('.vimeo.com')) {
+            const m = u.pathname.match(/(\d{6,})/);
+            if (m) return { type: 'iframe', src: `https://player.vimeo.com/video/${m[1]}` };
+        }
+
+        // Direct media file
+        if (/\.(mp4|webm|ogg|mov|m4v)$/i.test(u.pathname)) {
+            return { type: 'media', src: raw };
+        }
+
+        return null;
+    }
+
+    // Label for the "open in a new tab" link under the player
+    function videoSourceLabel(url) {
+        try {
+            const u = new URL(url.trim());
+            const host = u.hostname.toLowerCase();
+            if (host.includes('panopto')) return 'Watch on Panopto';
+            if (host.includes('youtube') || host === 'youtu.be') return 'Watch on YouTube';
+            if (host.includes('vimeo')) return 'Watch on Vimeo';
+            if (/\.(mp4|webm|ogg|mov|m4v)$/i.test(u.pathname)) return 'Open video in a new tab';
+        } catch (e) {
+            /* not a URL — fall through */
+        }
+        return 'Watch video';
     }
 
     // Only the first <h3> section (Project Overview) is shown under the video
@@ -255,6 +316,34 @@
         return excerpt || html.trim();
     }
 
+    // Minimal attribute escaping for values interpolated into modal HTML
+    const ATTR_ENTITIES = {
+        '&': '&' + 'amp;',
+        '"': '&' + 'quot;',
+        '<': '&' + 'lt;',
+        '>': '&' + 'gt;'
+    };
+
+    function escapeAttr(value) {
+        return String(value).replace(/[&"<>]/g, ch => ATTR_ENTITIES[ch]);
+    }
+
+    // "Watch on <host> ↗" link — opens the original link in a new tab
+    function videoSourceHTML(url, variant) {
+        if (!url) return '';
+        return `
+                <div class="modal-video-source-bar${variant ? ` ${variant}` : ''}">
+                    <a class="modal-video-source" href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer">
+                        ${videoSourceLabel(url)}
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                            <polyline points="15 3 21 3 21 9"></polyline>
+                            <line x1="10" y1="14" x2="21" y2="3"></line>
+                        </svg>
+                    </a>
+                </div>`;
+    }
+
     function openProjectModal(id) {
         const data = projects.find(p => p.id === id);
 
@@ -262,10 +351,17 @@
 
         const label = data.title;
         const badge = 'Project';
-        const videoId = youtubeId(data.video);
+        const embed = videoEmbed(data.video);
 
         let hero;
-        if (videoId) {
+        if (embed) {
+            const player = embed.type === 'iframe'
+                ? `<iframe src="${escapeAttr(embed.src)}" title="${label}"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowfullscreen></iframe>`
+                : `<video class="modal-video-player" src="${escapeAttr(embed.src)}" title="${label}"
+                            controls playsinline preload="metadata"></video>`;
+
             hero = `
                 <div class="modal-video-header">
                     <span class="modal-badge">${badge}</span>
@@ -273,10 +369,9 @@
                 </div>
                 <div class="modal-video">
                     <div class="modal-video-frame">
-                        <iframe src="https://www.youtube.com/embed/${videoId}" title="${label}"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen></iframe>
+                        ${player}
                     </div>
+                    ${videoSourceHTML(data.video)}
                 </div>`;
         } else if (data.image) {
             hero = `
@@ -286,16 +381,18 @@
                         <span class="modal-badge">${badge}</span>
                         <h2 class="modal-hero-title" id="modal-title">${label}</h2>
                     </div>
-                </div>`;
+                </div>
+                ${videoSourceHTML(data.video, 'modal-video-source-bar--light')}`;
         } else {
             hero = `
                 <div class="modal-simple-header">
                     <span class="modal-badge">${badge}</span>
                     <h2 class="modal-hero-title" id="modal-title">${label}</h2>
-                </div>`;
+                </div>
+                ${videoSourceHTML(data.video, 'modal-video-source-bar--light')}`;
         }
 
-        const content = videoId ? firstSection(data.fullContent) : (data.fullContent || '');
+        const content = embed ? firstSection(data.fullContent) : (data.fullContent || '');
 
         modalScroll.innerHTML = hero + (content ? `<div class="modal-body">${content}</div>` : '');
         modalScroll.scrollTop = 0;

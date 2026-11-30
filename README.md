@@ -43,11 +43,21 @@ object in the array, change `id`, `title`, and `content` (HTML).
 `id`, `title`, `video`, `image`, `shortDesc`, `fullContent` (HTML).
 Put the image in `assets/images/projects/`.
 
-`video` is the YouTube link played in the popup (e.g.
-`https://www.youtube.com/watch?v=XXXXXXXXXXX`). Only the first section of
-`fullContent` — the `Project Overview` heading and its paragraph — is shown
-under the video; the rest of the sections are kept in the file but hidden.
-Leave `video` empty to fall back to the card image in the popup.
+`video` is the video link played in the popup. Supported formats:
+
+- YouTube — `https://www.youtube.com/watch?v=XXXXXXXXXXX`
+- Panopto — `https://<site>.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=<uuid>`
+  (rewritten to `Embed.aspx` automatically, so the existing share link works)
+- Vimeo — `https://vimeo.com/XXXXXXXXX`
+- A direct media file — `.mp4`, `.webm`, `.ogg`, `.mov`, `.m4v`
+
+Anything else (or an empty `video`) falls back to the card image in the popup.
+A "Watch on …" link under the player always opens the original `video` URL in
+a new tab, which is the safety net if a video host refuses to be embedded.
+
+Only the first section of `fullContent` — the `Project Overview` heading and
+its paragraph — is shown under the video; the rest of the sections are kept in
+the file but hidden.
 
 **Add/edit a team member** — open `js/data/team-members.js`, copy an object,
 change `id`, `name`, `role`, and `link` (personal page opened in a new tab

@@ -4,7 +4,9 @@
  * To add a new project, copy one block below and edit it:
  *   - id: unique, no spaces (e.g. 'proj-7')
  *   - title: shown on the card and modal header
- *   - video: YouTube link played in the modal (leave empty to show the image instead)
+ *   - video: link played in the modal. Supports YouTube, Panopto
+ *     (Viewer.aspx links are converted to the embeddable player), Vimeo and
+ *     direct media files (.mp4, .webm, ...). Leave empty to show the image.
  *   - image: path to the card image (put files in assets/images/projects/)
  *   - shortDesc: one-line summary on the card
  *   - fullContent: HTML — only the first section (Project Overview) is shown,
