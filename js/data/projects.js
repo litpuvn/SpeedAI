@@ -64,6 +64,7 @@ window.PROJECTS = [
     {
         id: 'proj-3',
         title: 'Gemini for class discussion',
+        image: 'assets/images/cards-thumbnail.png',
         video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=e8e73f64-79e5-486a-9ae6-b512001dceb2',
         fullContent: `
             <h3>Project Overview</h3>
@@ -73,6 +74,7 @@ window.PROJECTS = [
     {
         id: 'proj-4',
         title: 'Gemini for data analytics and modeling',
+        image: 'assets/images/cards-thumbnail.png',
         video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=181452b9-d873-434b-b601-b512001d8481',
         fullContent: `
             <h3>Project Overview</h3>
