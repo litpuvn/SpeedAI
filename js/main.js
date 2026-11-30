@@ -53,7 +53,7 @@
                 </div>
                 <div class="work-card-content">
                     <h3 class="work-card-title">${proj.title}</h3>
-                    <p class="work-card-description">${proj.shortDesc}</p>
+<!--                    <p class="work-card-description">${proj.shortDesc}</p>-->
                 </div>
             </article>`;
     }
