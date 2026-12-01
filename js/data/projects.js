@@ -14,6 +14,36 @@
  */
 window.PROJECTS = [
     {
+        id: 'proj-3',
+        title: 'Gemini for class discussion',
+        image: 'assets/images/cards-thumbnail.png',
+        video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=e8e73f64-79e5-486a-9ae6-b512001dceb2',
+        fullContent: `
+            <h3>Project Overview</h3>
+            <p>Use of Gemini for class discussion.</p>
+        `
+    },
+    {
+        id: 'proj-4',
+        title: 'Gemini for data analytics and modeling',
+        image: 'assets/images/cards-thumbnail.png',
+        video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=181452b9-d873-434b-b601-b512001d8481',
+        fullContent: `
+            <h3>Project Overview</h3>
+            <p>Use of Gemini for data analytics and modeling.</p>
+        `
+    },
+    {
+        id: 'proj-5',
+        title: 'How to use Github Copilot in Visual Studio to write, understand, and fix code',
+        video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=4593c55d-14e9-4702-9106-b51300326f37',
+        image: 'assets/images/cards-thumbnail.png',
+        fullContent: `
+            <h3>Project Overview</h3>
+            <p>How to use Github Copilot in Visual Studio to write, understand, and fix code.</p>
+        `
+    },
+    {
         id: 'proj-1',
         title: 'Designing AI-Resistant Assessments',
         video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=78eb0e7c-db0a-41b7-8992-b4c700f3fff7',
@@ -59,36 +89,6 @@ window.PROJECTS = [
             <p>Deployed in pilot at two healthcare systems. 94% detection rate for novel threats with &lt;1% false positive rate.</p>
             <h3>Publications</h3>
             <p>3 papers at IEEE S&P 2025, 2 at USENIX Security 2024</p>
-        `
-    },
-    {
-        id: 'proj-3',
-        title: 'Gemini for class discussion',
-        image: 'assets/images/cards-thumbnail.png',
-        video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=e8e73f64-79e5-486a-9ae6-b512001dceb2',
-        fullContent: `
-            <h3>Project Overview</h3>
-            <p>Use of Gemini for class discussion.</p>
-        `
-    },
-    {
-        id: 'proj-4',
-        title: 'Gemini for data analytics and modeling',
-        image: 'assets/images/cards-thumbnail.png',
-        video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=181452b9-d873-434b-b601-b512001d8481',
-        fullContent: `
-            <h3>Project Overview</h3>
-            <p>Use of Gemini for data analytics and modeling.</p>
-        `
-    },
-    {
-        id: 'proj-5',
-        title: 'How to use Github Copilot in Visual Studio to write, understand, and fix code',
-        video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=4593c55d-14e9-4702-9106-b51300326f37',
-        image: 'assets/images/cards-thumbnail.png',
-        fullContent: `
-            <h3>Project Overview</h3>
-            <p>How to use Github Copilot in Visual Studio to write, understand, and fix code.</p>
         `
     }
 ];
