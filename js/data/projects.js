@@ -44,6 +44,16 @@ window.PROJECTS = [
         `
     },
     {
+        id: 'proj-2',
+        title: 'Creating AI tutor for your class with Google NotebookLLM',
+        video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=b66d0c96-e6cf-46f8-8932-b513011586e8',
+        image: 'assets/images/cards-thumbnail.png',
+        fullContent: `
+            <h3>Project Overview</h3>
+            <p>Creating AI tutor for your class with Google NotebookLLM.</p>
+        `
+    },
+    {
         id: 'proj-1',
         title: 'Designing AI-Resistant Assessments',
         video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=78eb0e7c-db0a-41b7-8992-b4c700f3fff7',
@@ -66,29 +76,6 @@ window.PROJECTS = [
             <h3>Funding</h3>
             <p>NSF CPS Grant ($1.2M), Ford Motor Company ($400K), KY EPSCoR ($150K)</p>
         `
-    },
-    {
-        id: 'proj-2',
-        title: 'NotebookLM: Creating a Custom G-AI for your Class',
-        video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=bd2633d5-3e28-428e-b577-b4c700eca4f2',
-        image: 'assets/images/projects/proj-2.jpg',
-        shortDesc: 'NotebookLM: Creating a Custom G-AI for your Class',
-        fullContent: `
-            <h3>Project Overview</h3>
-            <p>Development of novel machine learning algorithms for detecting zero-day attacks and advanced persistent threats in enterprise networks using unsupervised and semi-supervised learning techniques.</p>
-            <h3>Technical Approach</h3>
-            <ul>
-                <li>Graph neural networks for modeling network behavior</li>
-                <li>Federated learning for privacy-preserving threat intelligence sharing</li>
-                <li>Explainable AI for analyst-friendly alert triage</li>
-                <li>Integration with SIEM platforms (Splunk, Elastic)</li>
-            </ul>
-            <h3>Team</h3>
-            <p>Dr. Adel Elmaghraby (PI), 4 PhD students, collaboration with UofL Digital Transformation Center</p>
-            <h3>Status</h3>
-            <p>Deployed in pilot at two healthcare systems. 94% detection rate for novel threats with &lt;1% false positive rate.</p>
-            <h3>Publications</h3>
-            <p>3 papers at IEEE S&P 2025, 2 at USENIX Security 2024</p>
-        `
     }
+
 ];
