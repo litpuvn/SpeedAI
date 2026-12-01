@@ -83,26 +83,12 @@ window.PROJECTS = [
     },
     {
         id: 'proj-5',
-        title: 'Accessible Computing Education Platform',
-        video: 'https://www.youtube.com/watch?v=zOjov-2OZ0E',
-        image: 'assets/images/projects/proj-5.jpg',
-        shortDesc: 'Inclusive learning platform for neurodiverse computer science students',
+        title: 'How to use Github Copilot in Visual Studio to write, understand, and fix code',
+        video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=4593c55d-14e9-4702-9106-b51300326f37',
+        image: 'assets/images/cards-thumbnail.png',
         fullContent: `
             <h3>Project Overview</h3>
-            <p>Design and evaluation of an adaptive learning platform that personalizes computer science education for students with diverse learning needs, including ADHD, autism spectrum, and dyslexia.</p>
-            <h3>Technical Approach</h3>
-            <ul>
-                <li>Multimodal content delivery (visual, auditory, kinesthetic)</li>
-                <li>Adaptive pacing and scaffolding based on learning analytics</li>
-                <li>Gamified progress tracking with customizable reward systems</li>
-                <li>Integration with Canvas LMS and VS Code</li>
-            </ul>
-            <h3>Team</h3>
-            <p>Dr. Olfa Nasraoui (PI), Dr. Marie Brown (Education), 3 PhD students, UofL Disability Resource Center</p>
-            <h3>Status</h3>
-            <p>IRB-approved user study with 120 students underway. Preliminary results show 34% improvement in completion rates.</p>
-            <h3>Funding</h3>
-            <p>NSF IUSE Grant ($800K), Google Award for Inclusion Research ($150K)</p>
+            <p>How to use Github Copilot in Visual Studio to write, understand, and fix code.</p>
         `
     },
     {
