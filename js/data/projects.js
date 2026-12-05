@@ -19,7 +19,7 @@ window.PROJECTS = [
         image: 'assets/images/cards-thumbnail.png',
         video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=e8e73f64-79e5-486a-9ae6-b512001dceb2',
         fullContent: `
-            <h3>Project Overview</h3>
+            <h3>Usecase Overview</h3>
             <p>Use of Gemini for class discussion.</p>
         `
     },
@@ -29,7 +29,7 @@ window.PROJECTS = [
         image: 'assets/images/cards-thumbnail.png',
         video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=181452b9-d873-434b-b601-b512001d8481',
         fullContent: `
-            <h3>Project Overview</h3>
+            <h3>Usecase Overview</h3>
             <p>Use of Gemini for data analytics and modeling.</p>
         `
     },
@@ -39,7 +39,7 @@ window.PROJECTS = [
         video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=4593c55d-14e9-4702-9106-b51300326f37',
         image: 'assets/images/cards-thumbnail.png',
         fullContent: `
-            <h3>Project Overview</h3>
+            <h3>Usecase Overview</h3>
             <p>How to use Github Copilot in Visual Studio to write, understand, and fix code.</p>
         `
     },
@@ -49,8 +49,20 @@ window.PROJECTS = [
         video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=b66d0c96-e6cf-46f8-8932-b513011586e8',
         image: 'assets/images/cards-thumbnail.png',
         fullContent: `
-            <h3>Project Overview</h3>
+            <h3>Usecase Overview</h3>
             <p>Creating AI tutor for your class with Google NotebookLLM.</p>
         `
+    },
+    {
+        id: 'proj-6',
+        title: 'Using Gemini to generate scenarios reinforcing learning classification performance metrics: Precision, Recall, Accuracy, and F1.',
+        video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=aa0ef773-7c79-4e72-ae36-b517004b5a82',
+        image: 'assets/images/cards-thumbnail.png',
+        fullContent: `
+            <h3>Usecase Overview</h3>
+            <p>Using Gemini to generate scenarios reinforcing learning classification performance metrics: Precision, Recall, Accuracy, and F1.</p>
+        `
     }
+
+
 ];
