@@ -52,30 +52,5 @@ window.PROJECTS = [
             <h3>Project Overview</h3>
             <p>Creating AI tutor for your class with Google NotebookLLM.</p>
         `
-    },
-    {
-        id: 'proj-1',
-        title: 'Designing AI-Resistant Assessments',
-        video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=78eb0e7c-db0a-41b7-8992-b4c700f3fff7',
-        image: 'assets/images/projects/proj-1.jpg',
-        shortDesc: 'Designing AI-Resistant Assessments',
-        fullContent: `
-            <h3>Project Overview</h3>
-            <p>This project develops a comprehensive perception system for autonomous vehicles, combining LiDAR, radar, and camera data fusion for robust object detection and tracking in diverse weather conditions.</p>
-            <h3>Technical Approach</h3>
-            <ul>
-                <li>Multi-sensor fusion using Kalman filtering and deep learning</li>
-                <li>Real-time processing on embedded NVIDIA Orin platform</li>
-                <li>Adverse weather simulation and testing framework</li>
-                <li>Integration with ROS 2 and Autoware.Auto stack</li>
-            </ul>
-            <h3>Team</h3>
-            <p>Dr. Mehmed Kantardzic (PI), 3 PhD students, 2 MS students, industry partner: Ford Motor Company</p>
-            <h3>Status</h3>
-            <p>Phase 2: Field testing on Louisville test track. Targeting SAE Level 4 demonstration by Q4 2026.</p>
-            <h3>Funding</h3>
-            <p>NSF CPS Grant ($1.2M), Ford Motor Company ($400K), KY EPSCoR ($150K)</p>
-        `
     }
-
 ];
