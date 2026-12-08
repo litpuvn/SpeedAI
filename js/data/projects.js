@@ -55,12 +55,12 @@ window.PROJECTS = [
     },
     {
         id: 'proj-6',
-        title: 'Using Gemini to generate scenarios reinforcing learning classification performance metrics: Precision, Recall, Accuracy, and F1.',
+        title: 'Using Gemini to generate scenarios reinforcing learning about performance metrics for classification task: Precision, Recall, Accuracy, and F1.',
         video: 'https://louisville.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=aa0ef773-7c79-4e72-ae36-b517004b5a82',
         image: 'assets/images/cards-thumbnail.png',
         fullContent: `
             <h3>Usecase Overview</h3>
-            <p>Using Gemini to generate scenarios reinforcing learning classification performance metrics: Precision, Recall, Accuracy, and F1.</p>
+            <p>Using Gemini to generate scenarios reinforcing learning about performance metrics for classification task: Precision, Recall, Accuracy, and F1.</p>
         `
     }
 
